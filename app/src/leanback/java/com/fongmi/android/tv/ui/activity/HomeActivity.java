@@ -24,6 +24,7 @@ import androidx.viewbinding.ViewBinding;
 import com.fongmi.android.tv.App;
 import com.fongmi.android.tv.Product;
 import com.fongmi.android.tv.R;
+import com.fongmi.android.tv.api.TvBoxAuth;
 import com.fongmi.android.tv.Updater;
 import com.fongmi.android.tv.api.config.LiveConfig;
 import com.fongmi.android.tv.api.config.VodConfig;
@@ -197,6 +198,14 @@ public class HomeActivity extends BaseActivity implements CustomTitleView.Listen
     }
 
     private void initConfig() {
+        Config vodConfig = VodConfig.get().getConfig();
+        String serverUrl = TvBoxAuth.get().getConfigUrl();
+        if (!serverUrl.equals(vodConfig.getUrl())) {
+            vodConfig.setUrl(serverUrl);
+            vodConfig.update();
+            VodConfig.get().config(vodConfig);
+        }
+        new Thread(() -> TvBoxAuth.get().initSync()).start();
         VodConfig.get().init().load(getCallback());
         LiveConfig.get().init().load();
         WallConfig.get().init();
