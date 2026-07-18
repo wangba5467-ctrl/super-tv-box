@@ -16,13 +16,11 @@ jobs:
         with: {python-version: '3.10'}
       - name: Build
         run: |
-          cd app
+          keytool -genkeypair -v -keystore app/keystore.jks -alias tvbox -keyalg RSA -keysize 2048 -validity 36500 -storepass tvbox2024 -keypass tvbox2024 -dname "CN=TV,OU=TV,O=TV,L=BJ,S=BJ,C=CN"
           echo "storeFile=keystore.jks" > local.properties
           echo "keyAlias=tvbox" >> local.properties
           echo "storePassword=tvbox2024" >> local.properties
           echo "keyPassword=tvbox2024" >> local.properties
-          keytool -genkeypair -v -keystore keystore.jks -alias tvbox -keyalg RSA -keysize 2048 -validity 36500 -storepass tvbox2024 -keypass tvbox2024 -dname "CN=TV,OU=TV,O=TV,L=BJ,S=BJ,C=CN"
-          cd ..
           chmod +x gradlew && ./gradlew assembleLeanbackArm64_v8aRelease
       - uses: actions/upload-artifact@v4
         with:
