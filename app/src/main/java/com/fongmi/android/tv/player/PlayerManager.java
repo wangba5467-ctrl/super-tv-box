@@ -13,7 +13,7 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.Tracks;
 import androidx.media3.common.VideoSize;
-import androidx.media3.ui.danmaku.DanmakuConfig;
+// import androidx.media3.ui.danmaku.DanmakuConfig; // non-standard module removed
 
 import com.fongmi.android.tv.App;
 import com.fongmi.android.tv.Constant;

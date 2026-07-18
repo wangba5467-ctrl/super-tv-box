@@ -29,7 +29,7 @@ import androidx.media3.ui.CaptionStyleCompat;
 import androidx.media3.ui.PlayerSeekView;
 import androidx.media3.ui.PlayerView;
 import androidx.media3.ui.TimeBar;
-import androidx.media3.ui.danmaku.DanmakuConfig;
+// import androidx.media3.ui.danmaku.DanmakuConfig; // non-standard module removed
 
 import com.fongmi.android.tv.R;
 import com.fongmi.android.tv.bean.Result;
