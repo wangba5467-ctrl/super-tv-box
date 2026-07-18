@@ -11,11 +11,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: {java-version: '21', distribution: 'temurin'}
       - uses: gradle/actions/setup-gradle@v4
-      - name: Install Python 3.10 for Chaquopy
-        run: |
-          sudo apt-get update && sudo apt-get install -y python3.10 python3.10-venv python3-pip
-          sudo ln -sf /usr/bin/python3.10 /usr/local/bin/python3.10
-          python3.10 --version
+      - name: Install Python 3.10
+        uses: actions/setup-python@v5
+        with: {python-version: '3.10'}
       - name: Build
         run: |
           echo "storeFile=keystore.jks" > local.properties
@@ -23,6 +21,8 @@ jobs:
           echo "storePassword=tvbox2024" >> local.properties
           echo "keyPassword=tvbox2024" >> local.properties
           keytool -genkeypair -v -keystore keystore.jks -alias tvbox -keyalg RSA -keysize 2048 -validity 36500 -storepass tvbox2024 -keypass tvbox2024 -dname "CN=TV,OU=TV,O=TV,L=BJ,S=BJ,C=CN"
+          # 创建python3.10软链接让Chaquopy找到
+          ln -sf $(which python3.10) /usr/local/bin/python3.10 2>/dev/null || true
           chmod +x gradlew && ./gradlew assembleLeanbackArm64_v8aRelease
       - uses: actions/upload-artifact@v4
         with:
